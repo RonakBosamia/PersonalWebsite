@@ -1,110 +1,113 @@
-/* =========================================================================
-   THEME TOKENS & BASE TYPOGRAPHY
-   ========================================================================= */
 :root {
-  --bg-page: #FAF9F6;
-  --bg-card: #FFFFFF;
-  --bg-subtle: #F5F5F4;
-  --text-primary: #18181B;
-  --text-secondary: #57534E;
-  --border-color: #E7E5E4;
-  --accent: #9A3412;
+  --bg-page: #0A0A0B;
+  --bg-header: rgba(10, 10, 11, 0.92);
+  --bg-card: rgba(24, 24, 27, 0.7);
+  --bg-card-soft: rgba(24, 24, 27, 0.6);
+  --bg-inset: rgba(0, 0, 0, 0.4);
+  --text-primary: #F4F4F5;
+  --text-heading: #FFFFFF;
+  --text-muted: #A1A1AA;
+  --border-subtle: rgba(255, 255, 255, 0.12);
 }
 
-html.dark {
-  --bg-page: #111113;
-  --bg-card: #18181B;
-  --bg-subtle: #27272A;
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --border-color: #27272A;
-  --accent: #FB923C;
+html.light {
+  --bg-page: #FAF9F6;
+  --bg-header: rgba(250, 249, 246, 0.92);
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-soft: rgba(245, 245, 244, 0.85);
+  --bg-inset: rgba(245, 245, 244, 0.95);
+  --text-primary: #18181B;
+  --text-heading: #09090B;
+  --text-muted: #52525B;
+  --border-subtle: rgba(24, 24, 27, 0.12);
 }
 
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   transition: background-color 0.25s ease, color 0.25s ease;
-  -webkit-font-smoothing: antialiased;
 }
 
-.font-editorial {
-  font-family: 'Newsreader', Georgia, serif;
+.cole-border {
+  border-color: var(--border-subtle);
 }
 
-/* =========================================================================
-   CARDS & NAVIGATION TABS
-   ========================================================================= */
-.editorial-card {
+html.light header {
+  background-color: var(--bg-header);
+}
+
+html.light .text-white {
+  color: var(--text-heading);
+}
+
+html.light .text-zinc-200,
+html.light .text-zinc-300 {
+  color: #27272A;
+}
+
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  color: var(--text-muted);
+}
+
+html.light .bg-zinc-900\/60,
+html.light .bg-zinc-900\/70 {
   background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 1rem;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.editorial-card:hover {
-  border-color: #D6D3D1;
+html.light .bg-black\/40,
+html.light .bg-black\/50 {
+  background-color: var(--bg-inset);
 }
 
-html.dark .editorial-card:hover {
-  border-color: #3F3F46;
+html.light .bg-zinc-800 {
+  background-color: #E4E4E7;
 }
 
-.nav-tab {
+.cole-tab {
   position: relative;
-  padding: 0.375rem 0.25rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  padding: 0.45rem 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
-.nav-tab:hover {
-  color: var(--text-primary);
+.cole-tab:hover {
+  color: var(--text-heading);
 }
 
-.nav-tab.active {
-  color: var(--text-primary);
+.cole-tab.active {
+  color: var(--text-heading);
 }
 
-.nav-tab.active::after {
+.cole-tab.active::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   bottom: -0.25rem;
   height: 2px;
-  border-radius: 9999px;
-  background-color: var(--accent);
+  background-color: #FB923C;
 }
 
-/* =========================================================================
-   VIEW TRANSITIONS
-   ========================================================================= */
-.page-view {
+.cole-view {
   display: none;
-  animation: fadeSlideIn 0.28s ease forwards;
+  animation: fadeUp 0.24s ease forwards;
 }
 
-.page-view.active {
+.cole-view.active {
   display: block;
 }
 
-@keyframes fadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* =========================================================================
-   GOLD COAST PIXEL COMPANION STAGE
-   ========================================================================= */
 .chicago-pixel-stage {
   position: relative;
   width: 100%;
@@ -119,8 +122,6 @@ html.dark .editorial-card:hover {
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: -moz-crisp-edges;
-  image-rendering: -webkit-crisp-edges;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
@@ -131,37 +132,33 @@ html.dark .editorial-card:hover {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-/* =========================================================================
-   WHITEBOARD SURFACE, STICKY NOTES & STICKERS
-   ========================================================================= */
 .whiteboard-surface {
-  background-color: var(--bg-card);
-  background-image: radial-gradient(var(--border-color) 1.25px, transparent 1.25px);
+  background-color: #111113;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.25px, transparent 1.25px);
   background-size: 20px 20px;
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 1rem;
   position: relative;
   overflow: hidden;
-  min-height: 460px;
+  min-height: 440px;
   touch-action: none;
 }
 
 .sticky-note {
   position: absolute;
-  width: 210px;
-  padding: 0.95rem 1rem;
+  width: min(210px, calc(100vw - 4rem));
+  padding: 0.9rem 0.95rem;
   border-radius: 0.85rem;
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.12), 0 2px 6px -1px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.5);
   cursor: grab;
   user-select: none;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
   z-index: 10;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
 }
 
 .sticky-note:active,
 .sticky-note.dragging {
   cursor: grabbing;
-  box-shadow: 0 18px 32px -8px rgba(0, 0, 0, 0.22);
   transform: scale(1.02);
   z-index: 40;
 }
@@ -172,26 +169,15 @@ html.dark .editorial-card:hover {
   line-height: 1;
   padding: 0.35rem;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.15);
+  background: rgba(24, 24, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   cursor: grab;
   user-select: none;
   z-index: 20;
-  transition: transform 0.15s ease;
-}
-
-html.dark .wb-sticker {
-  background: rgba(39, 39, 42, 0.9);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.wb-sticker:hover {
-  transform: scale(1.12);
 }
 
 .wb-sticker.dragging {
   cursor: grabbing;
-  transform: scale(1.18);
+  transform: scale(1.16);
   z-index: 45;
 }

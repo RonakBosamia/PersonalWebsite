@@ -1,707 +1,538 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ronak Bosamia — Personal Website</title>
-  <meta name="description" content="Personal website of Ronak Bosamia — Information Governance, Venture & Emerging Tech, HYROX Training, and Chicago Lakefront Companion." />
-
-  <!-- Google Fonts: Newsreader (Editorial Serif) & Inter (Clean Sans) -->
+  <title>Ronak Bosamia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            paper: '#FAF9F6',
-            charcoal: '#18181B',
-            terracotta: '#9A3412',
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
           },
         },
       },
     };
   </script>
-
-  <!-- Prevent FOUC on Dark Mode -->
-  <script>
-    (function () {
-      try {
-        const saved = localStorage.getItem('rb-theme');
-        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- External Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-200/70 dark:selection:bg-amber-900/50">
-
-  <!-- ===================================================================== -->
-  <!-- STICKY EDITORIAL HEADER                                               -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#FAF9F6]/85 dark:bg-[#111113]/85 border-b border-stone-200/80 dark:border-stone-800/80">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand / Name -->
-      <button
-        type="button"
-        onclick="navigateTo('home')"
-        class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-stone-900 dark:text-stone-100 hover:opacity-80 transition-opacity text-left"
-      >
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-orange-500 selection:text-black">
+  <!-- Minimal Fixed Header with Separate Tabs -->
+  <header class="sticky top-0 z-50 bg-[#0A0A0B]/92 backdrop-blur-md border-b cole-border">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <button type="button" onclick="navigateCole('home')" class="font-display text-lg font-bold tracking-tight uppercase text-white">
         Ronak Bosamia
       </button>
 
-      <!-- Navigation + Theme Toggle -->
-      <div class="flex items-center gap-4 sm:gap-7">
-        <nav aria-label="Primary Navigation" class="flex items-center gap-4 sm:gap-6">
-          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-tab active">
-            Home
-          </button>
-          <button type="button" data-nav="professional" onclick="navigateTo('professional')" class="nav-tab">
-            Professional Life
-          </button>
-          <button type="button" data-nav="hobbies" onclick="navigateTo('hobbies')" class="nav-tab">
-            Hobbies
-          </button>
-          <button type="button" data-nav="whiteboard" onclick="navigateTo('whiteboard')" class="nav-tab">
-            Whiteboard
-          </button>
-        </nav>
-
-        <!-- Light / Dark Mode Switch -->
+      <div class="sm:order-3 flex items-center gap-2">
         <button
           type="button"
-          id="theme-toggle"
-          onclick="toggleTheme()"
-          aria-label="Toggle color theme"
-          class="p-2 rounded-full border border-stone-200 dark:border-stone-800 bg-white/80 dark:bg-zinc-900/80 text-stone-700 dark:text-stone-300 hover:border-stone-300 dark:hover:border-stone-700 transition-colors"
+          id="cole-theme-toggle"
+          onclick="toggleColeTheme()"
+          aria-label="Toggle light or dark mode"
+          class="p-2 rounded-full border cole-border text-zinc-300 hover:bg-white/10 transition-colors"
         >
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+          <span id="cole-theme-icon" class="text-xs leading-none block">🌙</span>
+        </button>
+        <button
+          type="button"
+          id="cole-copy-btn"
+          onclick="copyEmail('cole-copy-btn')"
+          class="px-4 py-1.5 rounded-full bg-white text-black text-[11px] font-semibold uppercase tracking-wider hover:bg-orange-400 transition-colors"
+        >
+          Contact
         </button>
       </div>
+
+      <nav aria-label="Primary Navigation" class="w-full sm:w-auto sm:order-2 flex items-center justify-between sm:justify-end gap-3 sm:gap-6 border-t sm:border-t-0 cole-border pt-2 sm:pt-0 overflow-x-auto">
+        <button type="button" data-nav="home" onclick="navigateCole('home')" class="cole-tab active">Home</button>
+        <button type="button" data-nav="professional" onclick="navigateCole('professional')" class="cole-tab">Professional Life</button>
+        <button type="button" data-nav="projects" onclick="navigateCole('projects')" class="cole-tab">Projects</button>
+        <button type="button" data-nav="protocols" onclick="navigateCole('protocols')" class="cole-tab">My Protocols</button>
+        <button type="button" data-nav="hobbies" onclick="navigateCole('hobbies')" class="cole-tab">Hobbies</button>
+        <button type="button" data-nav="whiteboard" onclick="navigateCole('whiteboard')" class="cole-tab">Whiteboard</button>
+      </nav>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTENT CONTAINER                                                -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-16">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-6 py-14 sm:py-20">
+    <!-- TAB 1: HOME -->
+    <section id="cole-home" class="cole-view active space-y-12 sm:space-y-16">
+      <div class="max-w-3xl space-y-6">
+        <p class="text-xs font-mono uppercase tracking-[0.25em] text-orange-400">
+          Chicago, Illinois
+        </p>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold leading-[1.06] tracking-tight text-white">
+          Ronak Bosamia
+        </h1>
+        <p class="text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+          I’m a problem solver working in Information Governance. Outside of work, I enjoy emerging technology research, HYROX training, weightlifting, golf, and brewing coffee.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button type="button" onclick="navigateCole('professional')" class="px-6 py-2.5 rounded-full bg-orange-500 text-black text-sm font-semibold hover:bg-orange-400 transition-colors">
+            Professional Life
+          </button>
+          <button type="button" onclick="navigateCole('projects')" class="px-6 py-2.5 rounded-full border cole-border text-white text-sm font-medium hover:bg-white/10 transition-colors">
+            Projects
+          </button>
+          <button type="button" onclick="navigateCole('protocols')" class="px-6 py-2.5 rounded-full border cole-border text-zinc-300 text-sm font-medium hover:bg-white/10 transition-colors">
+            My Protocols
+          </button>
+        </div>
+      </div>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 1: HOME                                                        -->
-    <!-- =================================================================== -->
-    <section id="view-home" class="page-view active space-y-12 sm:space-y-16">
-
-      <!-- Hero Split: Editorial Intro + Interactive Gold Coast Pixel Companion -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-        <!-- Left Column: Intro Narrative (7 cols) -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800/80 text-stone-700 dark:text-stone-300">
-            <span class="w-2 h-2 rounded-full bg-amber-600 dark:bg-amber-400"></span>
-            Based in Gold Coast · Chicago, IL
+      <div class="space-y-4 pt-6 border-t cole-border">
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+          Currently
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-2xl bg-zinc-900/60 border cole-border space-y-2">
+            <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Location</p>
+            <h3 class="font-display text-xl font-bold text-white">Chicago, IL</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Lakefront miles, neighborhood coffee shops, and early weekend tee times.</p>
           </div>
-
-          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.35rem] font-normal tracking-tight leading-[1.1] text-stone-900 dark:text-stone-50">
-            Information governance, emerging tech, and intentional endurance.
-          </h1>
-
-          <p class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
-            Hi, I’m <strong class="font-medium text-stone-900 dark:text-stone-100">Ronak Bosamia</strong>. I spend my days building scalable enterprise information governance and compliance frameworks while researching early-stage AI infrastructure and enterprise software. Outside of work, you’ll find me running the Chicago Lakefront Trail toward the 2027 Solo HYROX Open, dialing in specialty coffee, or teeing off early on local public courses.
-          </p>
-
-          <!-- Primary View Actions -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button
-              type="button"
-              onclick="navigateTo('professional')"
-              class="px-5 py-2.5 rounded-full text-sm font-medium bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 hover:opacity-90 transition-opacity"
-            >
-              Explore Professional Life
-            </button>
-            <button
-              type="button"
-              onclick="navigateTo('hobbies')"
-              class="px-5 py-2.5 rounded-full text-sm font-medium border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-zinc-800/70 transition-colors"
-            >
-              Hobbies &amp; Training
-            </button>
-            <button
-              type="button"
-              onclick="navigateTo('whiteboard')"
-              class="px-5 py-2.5 rounded-full text-sm font-medium text-amber-800 dark:text-amber-300 hover:underline underline-offset-4"
-            >
-              Sign the Whiteboard →
-            </button>
+          <div class="p-6 rounded-2xl bg-zinc-900/60 border cole-border space-y-2">
+            <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Training</p>
+            <h3 class="font-display text-xl font-bold text-white">Solo HYROX Open 2027</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Splitting the week across yoga, lifting, running, and kettlebells.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-zinc-900/60 border cole-border space-y-2">
+            <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Building</p>
+            <h3 class="font-display text-xl font-bold text-white">Tabla &amp; DJing Apps</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">Two audio side projects in progress alongside a live Gold Coast weather map.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Right Column: Live Gold Coast Chicago Pixel Companion (5 cols) -->
-        <aside class="lg:col-span-5">
-          <div class="editorial-card p-4 sm:p-5 space-y-3 shadow-sm">
-            <!-- Header Telemetry -->
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <p class="text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                  Gold Coast · Live Feed
-                </p>
-                <div class="flex items-baseline gap-2 mt-0.5">
-                  <span id="chi-temp" class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">31°F</span>
-                  <span id="chi-condition" class="text-xs font-medium text-amber-800 dark:text-amber-300">Clear</span>
+    <!-- TAB 2: PROFESSIONAL LIFE -->
+    <section id="cole-professional" class="cole-view space-y-12">
+      <div class="space-y-4 max-w-3xl">
+        <p class="text-xs font-mono uppercase tracking-[0.25em] text-orange-400">Experience &amp; Focus</p>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold text-white">Professional Life</h1>
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          Operating at the intersection of enterprise Information Governance, regulatory compliance, and analytical research into emerging technology ecosystems.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-8 rounded-2xl bg-zinc-900/60 border cole-border space-y-3">
+          <p class="text-xs font-mono uppercase tracking-widest text-orange-400">01 / Governance</p>
+          <h2 class="font-display text-2xl font-bold text-white">Data Lifecycle Strategy</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Designing pragmatic frameworks for regulatory compliance, retention, and enterprise trust without slowing product or engineering teams down.
+          </p>
+        </div>
+        <div class="p-8 rounded-2xl bg-zinc-900/60 border cole-border space-y-3">
+          <p class="text-xs font-mono uppercase tracking-widest text-orange-400">02 / Research</p>
+          <h2 class="font-display text-2xl font-bold text-white">Venture &amp; AI Infrastructure</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Analytical research focused on venture capital trends, AI infrastructure, and scalable deep-tech platforms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROJECTS -->
+    <section id="cole-projects" class="cole-view space-y-12">
+      <div class="space-y-3 max-w-3xl">
+        <p class="text-xs font-mono uppercase tracking-[0.25em] text-orange-400">Side Projects &amp; Experiments</p>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold text-white">Projects</h1>
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          Interactive builds, live data experiments, and creative tools inspired by life in Chicago.
+        </p>
+      </div>
+
+      <!-- Featured Interactive Gold Coast Weather & Lakefront Trail -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900/70 border cole-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block px-2.5 py-1 rounded text-[11px] font-mono uppercase bg-emerald-500/15 text-emerald-300">Live Telemetry · Pixel Art</span>
+            <h2 class="font-display text-3xl font-bold text-white">Gold Coast Weather &amp; Lakefront Trail</h2>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              A live pixel-art companion synced to real-time Gold Coast, Chicago weather and local time via Open-Meteo. The character’s outfit and sky adapt automatically as you walk past iconic Lakefront Trail landmarks from Oak Street Beach to Fullerton Lagoon.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-400">
+              <span class="px-2.5 py-1 rounded-full bg-zinc-800 border cole-border">Open-Meteo API</span>
+              <span class="px-2.5 py-1 rounded-full bg-zinc-800 border cole-border">HTML5 Canvas</span>
+              <span class="px-2.5 py-1 rounded-full bg-zinc-800 border cole-border">Parallax Scrolling</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400">
+              <span class="uppercase tracking-wider">Gold Coast · Lakefront Trail</span>
+              <span id="chi-local-time">--:-- CST</span>
+            </div>
+
+            <div id="chicago-pixel-stage" class="chicago-pixel-stage border cole-border">
+              <canvas id="chicago-pixel-canvas" width="200" height="150" tabindex="0" class="pixel-canvas cursor-pointer focus:outline-none"></canvas>
+
+              <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-white text-[11px] font-mono flex items-center gap-1.5 pointer-events-none">
+                <span id="chi-temp">--°F</span>
+                <span class="text-zinc-500">·</span>
+                <span id="chi-condition">Syncing</span>
+              </div>
+
+              <div class="absolute top-2.5 right-2.5 px-2 py-1 rounded-md bg-black/75 backdrop-blur-sm text-zinc-200 text-[10px] font-mono pointer-events-none">
+                <span id="chi-trail-milestone">Oak St Beach · 0.0 mi</span>
+              </div>
+
+              <div id="chi-landmark-popup" class="chi-landmark-popup absolute top-11 left-1/2 -translate-x-1/2 pointer-events-none z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/90 backdrop-blur-md border border-orange-400/70 shadow-lg max-w-[92%]">
+                <span class="text-orange-400 text-xs shrink-0">★</span>
+                <span id="chi-landmark-popup-tag" class="text-[9px] font-mono uppercase tracking-wider text-orange-300 shrink-0">SHORELINE</span>
+                <span class="text-zinc-600 text-[10px]">·</span>
+                <span id="chi-landmark-popup-title" class="text-[11px] font-semibold text-white truncate">Oak Street Beach</span>
+              </div>
+
+              <div class="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-black/65 text-[10px] text-zinc-300 font-mono hidden sm:inline">Click or hold ◀ / ▶ to walk</span>
+                <div class="ml-auto flex items-center gap-1.5">
+                  <button type="button" id="chi-walk-left" class="px-2.5 py-1 rounded bg-black/80 hover:bg-zinc-900 text-white text-[11px] font-mono border border-white/15 active:scale-95 transition">◀ S</button>
+                  <button type="button" id="chi-walk-toggle" onclick="toggleLakefrontAutoWalk()" class="px-2.5 py-1 rounded bg-black/80 hover:bg-zinc-900 text-orange-300 text-[11px] font-mono border border-white/15 active:scale-95 transition">Pause</button>
+                  <button type="button" id="chi-walk-right" class="px-2.5 py-1 rounded bg-black/80 hover:bg-zinc-900 text-white text-[11px] font-mono border border-white/15 active:scale-95 transition">N ▶</button>
                 </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div>
+                <p class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Live Gold Coast Fit</p>
+                <p id="chi-outfit-label" class="text-xs sm:text-sm font-medium text-zinc-200">Checking local weather...</p>
               </div>
               <div class="text-right">
-                <span id="chi-local-time" class="inline-block px-2.5 py-1 rounded-md text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-stone-300">
-                  9:19 PM CST
-                </span>
+                <span id="chi-time-phase" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-zinc-800 text-zinc-300">Local Time</span>
+                <p id="chi-feels-like" class="text-[11px] text-zinc-500 mt-0.5">Feels --°F · Wind -- mph</p>
               </div>
-            </div>
-
-            <!-- Interactive Pixel Art Canvas Stage -->
-            <div
-              id="chicago-pixel-stage"
-              class="chicago-pixel-stage relative rounded-xl overflow-hidden border border-stone-200/90 dark:border-stone-800 bg-stone-900 aspect-[4/3] w-full flex items-center justify-center shadow-inner"
-            >
-              <canvas
-                id="chicago-pixel-canvas"
-                width="200"
-                height="150"
-                tabindex="0"
-                class="pixel-canvas w-full h-full block cursor-pointer focus:outline-none"
-                aria-label="Interactive pixelated character walking the Gold Coast Chicago Lakefront Trail"
-              ></canvas>
-
-              <!-- Interactive Lakefront Trail Controls Overlay (Top) -->
-              <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1.5 pointer-events-none z-10">
-                <span
-                  id="chi-trail-milestone"
-                  class="px-2 py-0.5 rounded-md bg-stone-950/75 backdrop-blur-sm border border-white/10 text-[10px] font-mono text-stone-200"
-                >
-                  Oak St Beach · 0.0 mi
-                </span>
-
-                <div class="inline-flex items-center gap-1 pointer-events-auto">
-                  <button
-                    type="button"
-                    id="chi-walk-left"
-                    aria-label="Walk South along Lakefront Trail"
-                    class="px-2 py-0.5 rounded-md bg-stone-950/80 hover:bg-stone-900 active:scale-95 border border-white/15 text-[10px] font-mono text-stone-100 select-none"
-                    title="Hold or click to walk South"
-                  >
-                    ◀ S
-                  </button>
-                  <button
-                    type="button"
-                    id="chi-walk-toggle"
-                    onclick="toggleLakefrontAutoWalk()"
-                    class="px-2 py-0.5 rounded-md bg-stone-950/80 hover:bg-stone-900 active:scale-95 border border-white/15 text-[10px] font-mono text-amber-300 select-none"
-                    title="Click canvas or button to walk/pause"
-                  >
-                    Pause
-                  </button>
-                  <button
-                    type="button"
-                    id="chi-walk-right"
-                    aria-label="Walk North along Lakefront Trail"
-                    class="px-2 py-0.5 rounded-md bg-stone-950/80 hover:bg-stone-900 active:scale-95 border border-white/15 text-[10px] font-mono text-stone-100 select-none"
-                    title="Hold or click to walk North"
-                  >
-                    N ▶
-                  </button>
-                </div>
-              </div>
-
-              <!-- Crisp HTML Landmark Announcement Pop-Up -->
-              <div
-                id="chi-landmark-popup"
-                class="chi-landmark-popup absolute top-10 left-1/2 -translate-x-1/2 pointer-events-none z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-950/90 backdrop-blur-md border border-amber-400/70 shadow-lg whitespace-nowrap"
-              >
-                <span class="text-amber-400 text-xs leading-none">★</span>
-                <div class="flex items-baseline gap-1.5">
-                  <span id="chi-landmark-popup-tag" class="text-[9px] font-mono uppercase tracking-wider text-amber-300/90">SHORELINE</span>
-                  <span class="text-stone-500 text-[10px]">·</span>
-                  <span id="chi-landmark-popup-title" class="text-xs font-semibold tracking-tight text-white">Oak Street Beach</span>
-                </div>
-              </div>
-
-              <!-- Outfit & Time Phase Pill (Bottom) -->
-              <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-stone-950/75 backdrop-blur-sm border border-white/10 text-[11px] text-stone-100 z-10">
-                <span id="chi-outfit-label" class="truncate font-medium">Puffer Coat, Knit Beanie &amp; Scarf</span>
-                <span id="chi-time-phase" class="text-[10px] font-mono uppercase tracking-wider text-amber-300 shrink-0">Night</span>
-              </div>
-            </div>
-
-            <!-- Live Gold Coast Telemetry Footer -->
-            <div class="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 pt-0.5">
-              <span id="chi-feels-like">Feels 23°F · Wind 11 mph</span>
-              <span class="font-mono text-[10px]">Tap scene or ◀/▶ to walk</span>
             </div>
           </div>
-        </aside>
-      </div>
-
-      <!-- Editorial Pull-Quote -->
-      <blockquote class="border-l-2 border-amber-700 dark:border-amber-400 pl-5 sm:pl-6 py-1 max-w-3xl">
-        <p class="font-editorial italic text-xl sm:text-2xl text-stone-800 dark:text-stone-200 leading-relaxed">
-          “Good governance isn’t friction—it’s the clarity that lets ambitious teams move faster with confidence.”
-        </p>
-      </blockquote>
-
-      <!-- Currently 3-Column Snapshot -->
-      <div class="space-y-5">
-        <div class="flex items-center justify-between">
-          <h2 class="font-editorial text-2xl sm:text-3xl font-normal text-stone-900 dark:text-stone-100">
-            Currently
-          </h2>
-          <span class="text-xs font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
-            Snapshot
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <article class="editorial-card p-6 space-y-2.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">01 · Location</div>
-            <h3 class="font-editorial text-xl font-medium text-stone-900 dark:text-stone-100">Chicago, Illinois</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-              Early morning miles along the Lakefront Trail, independent neighborhood coffee roasters, and weekend public golf rounds.
-            </p>
-          </article>
-
-          <article class="editorial-card p-6 space-y-2.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">02 · Endurance</div>
-            <h3 class="font-editorial text-xl font-medium text-stone-900 dark:text-stone-100">Solo HYROX Open 2027</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-              Running a structured 4-day strength and aerobic conditioning block building toward the March 2027 Solo Open.
-            </p>
-          </article>
-
-          <article class="editorial-card p-6 space-y-2.5">
-            <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">03 · Curiosity</div>
-            <h3 class="font-editorial text-xl font-medium text-stone-900 dark:text-stone-100">Coffee &amp; Emerging Tech</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-              Dialing in Turkish cezve and Japanese iced pour-overs while tracking AI infrastructure and enterprise software theses.
-            </p>
-          </article>
         </div>
       </div>
 
-      <!-- Get in Touch Bar -->
-      <div class="editorial-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="space-y-1">
-          <h2 class="font-editorial text-2xl font-normal text-stone-900 dark:text-stone-100">
-            Get in touch
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400">
-            Always happy to swap notes on enterprise data governance, early-stage tech, or Chicago coffee spots.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a
-            href="https://www.linkedin.com/in/ronakbosamia"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2 rounded-full text-sm font-medium border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-            href="https://instagram.com/ronak_bosamia"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2 rounded-full text-sm font-medium border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
-          >
-            Instagram
-          </a>
-          <button
-            type="button"
-            id="copy-email-btn"
-            onclick="copyEmailAddress()"
-            class="px-4 py-2 rounded-full text-sm font-medium bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 hover:opacity-90 transition-opacity"
-          >
-            Copy Email
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- VIEW 2: PROFESSIONAL LIFE                                           -->
-    <!-- =================================================================== -->
-    <section id="view-professional" class="page-view space-y-12">
-      <div class="space-y-4 max-w-3xl">
-        <p class="text-xs font-mono uppercase tracking-widest text-amber-800 dark:text-amber-300">
-          Professional Life
-        </p>
-        <h1 class="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-stone-900 dark:text-stone-50">
-          Enterprise Information Governance &amp; Emerging Tech Thesis
-        </h1>
-        <p class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed">
-          Over the past several years, my work has centered on helping complex enterprises structure, protect, and govern their information lifecycles—bridging legal, security, and engineering teams so data remains compliant without slowing down product velocity.
-        </p>
-      </div>
-
-      <!-- Core Competency Pills -->
-      <div class="flex flex-wrap gap-2">
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">Information Governance</span>
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">Data Lifecycle &amp; Retention</span>
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">Enterprise Risk &amp; Compliance</span>
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">AI Governance &amp; Privacy</span>
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">Venture Capital Research</span>
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-200/70 dark:bg-zinc-800 text-stone-800 dark:text-stone-200">Enterprise Software &amp; Deep Tech</span>
-      </div>
-
-      <!-- Two Core Pillars Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="editorial-card p-7 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">Pillar 01</span>
-            <span class="text-xs text-stone-500 dark:text-stone-400">Core Practice</span>
+        <article class="p-7 rounded-2xl bg-zinc-900/70 border cole-border flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded text-[11px] font-mono uppercase bg-amber-500/15 text-amber-300">Work in Progress</span>
+            <h3 class="font-display text-2xl font-bold text-white">Tabla App</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              An interactive tabla practice and rhythm companion currently in active development—focused on exploring traditional taals, tempo control, and clean audio feedback.
+            </p>
           </div>
-          <h2 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">
-            Information Governance at Enterprise Scale
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Designing defensible data retention schedules, regulatory compliance controls, and cross-functional governance workflows across cloud repositories and communication platforms.
-          </p>
-          <ul class="space-y-2 text-sm text-stone-700 dark:text-stone-300 pt-2 border-t border-stone-200/70 dark:border-zinc-800">
-            <li>• Defensible disposition &amp; automated lifecycle policy enforcement</li>
-            <li>• Privacy-by-design alignment across legal, infosec, and IT</li>
-            <li>• Governance guardrails for enterprise AI adoption</li>
-          </ul>
+          <p class="text-xs font-mono text-zinc-500">Audio · Rhythm</p>
         </article>
 
-        <article class="editorial-card p-7 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">Pillar 02</span>
-            <span class="text-xs text-stone-500 dark:text-stone-400">Research &amp; Analysis</span>
+        <article class="p-7 rounded-2xl bg-zinc-900/70 border cole-border flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded text-[11px] font-mono uppercase bg-amber-500/15 text-amber-300">Work in Progress</span>
+            <h3 class="font-display text-2xl font-bold text-white">DJing App</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              A browser-based DJing tool in progress designed for effortless track blending, transitions, and creative set experimentation.
+            </p>
           </div>
-          <h2 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">
-            Venture &amp; Emerging Tech Thesis
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Evaluating early-stage B2B software, AI infrastructure, and deep-tech companies through an operational buyer’s lens—focusing on enterprise readiness, data moats, and durable distribution.
-          </p>
-          <ul class="space-y-2 text-sm text-stone-700 dark:text-stone-300 pt-2 border-t border-stone-200/70 dark:border-zinc-800">
-            <li>• AI infrastructure, data pipelines &amp; observability tooling</li>
-            <li>• Enterprise compliance automation &amp; security workflows</li>
-            <li>• Market mapping and diligence notes on seed/Series A themes</li>
-          </ul>
+          <p class="text-xs font-mono text-zinc-500">Audio · Mixing</p>
         </article>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 3: HOBBIES & TRAINING                                          -->
-    <!-- =================================================================== -->
-    <section id="view-hobbies" class="page-view space-y-12">
-      <div class="space-y-4 max-w-3xl">
-        <p class="text-xs font-mono uppercase tracking-widest text-amber-800 dark:text-amber-300">
-          Outside of Work
-        </p>
-        <h1 class="font-editorial text-4xl sm:text-5xl font-normal tracking-tight text-stone-900 dark:text-stone-50">
-          Hobbies, Endurance &amp; Field Notes
-        </h1>
-        <p class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed">
-          How I spend early mornings, weekends, and time off—from structured hybrid race preparation in Chicago to specialty coffee rituals and international travel.
+    <!-- TAB 4: MY PROTOCOLS -->
+    <section id="cole-protocols" class="cole-view space-y-10">
+      <div class="space-y-3 max-w-3xl">
+        <p class="text-xs font-mono uppercase tracking-[0.25em] text-orange-400">Health &amp; Performance</p>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold text-white">My Protocols</h1>
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          A living log of the training splits, daily habits, and health routines I rely on to stay strong, energized, and consistent year-round.
         </p>
       </div>
 
-      <!-- 2x2 Lifestyle Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <article class="editorial-card p-7 space-y-3">
-          <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">01 · Endurance</div>
-          <h2 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">
-            Hybrid Fitness &amp; HYROX Training
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Following a prior HYROX Doubles finish, I’m currently building through a dedicated 4-day/week hybrid training split—pairing heavy lower-body strength and erg intervals with lakefront tempo runs ahead of the March 2027 Solo HYROX Open.
-          </p>
-        </article>
-
-        <article class="editorial-card p-7 space-y-3">
-          <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">02 · Rituals</div>
-          <h2 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">
-            Specialty Coffee &amp; Origin Travel
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Exploring independent roasters across Chicago, dialing in stovetop Turkish <em>cezve</em> brews and Japanese flash-chilled iced pour-overs at home, and visiting coffee farms in Antigua.
-          </p>
-        </article>
-
-        <article class="editorial-card p-7 space-y-3">
-          <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">03 · Outdoors</div>
-          <h2 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">
-            Chicago Golf &amp; Weekend Rounds
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Chasing dew-sweeper weekend tee times across Chicago-area public courses—focused on steady ball-striking, walking 18 whenever possible, and enjoying crisp Midwest mornings.
-          </p>
-        </article>
-
-        <article class="editorial-card p-7 space-y-3">
-          <div class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">04 · Exploration</div>
-          <h2 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100">
-            Global Travel &amp; Field Notes
-          </h2>
-          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-            Documenting architecture, coastal trails, and local cafe culture across trips through Croatia, Turkey, Central America, and the American Southwest.
-          </p>
-        </article>
-      </div>
-
-      <!-- Interactive Current Training Block Showcase -->
-      <div class="editorial-card p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200/80 dark:border-zinc-800 pb-5">
-          <div class="space-y-1">
-            <span class="text-xs font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300">
-              Current Training Block · Base &amp; Threshold Phase
-            </span>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-normal text-stone-900 dark:text-stone-100">
-              4-Day Solo HYROX Open Split
-            </h2>
+      <!-- Upgraded Interactive Training Split -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900/70 border cole-border space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b cole-border pb-5">
+          <div class="space-y-3">
+            <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Current Training Programs</p>
+            <h2 id="wp-heading" class="font-display text-2xl sm:text-3xl font-bold text-white">4-Day Push, Pull, Legs &amp; Arms Split</h2>
+            <div class="inline-flex rounded-full p-1 bg-black/50 border cole-border">
+              <button type="button" id="btn-ppla" onclick="switchSplit('ppla')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition">
+                PPL &amp; Arms
+              </button>
+              <button type="button" id="btn-hyrox" onclick="switchSplit('hyrox')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">
+                HYROX Hybrid
+              </button>
+              <button type="button" id="btn-kb" onclick="switchSplit('kb')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">
+                Kettlebell
+              </button>
+            </div>
           </div>
 
-          <!-- Day Selector Pills -->
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Training Day Selector">
-            <button
-              type="button"
-              data-day="1"
-              onclick="selectWorkoutDay(1)"
-              class="workout-day-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 transition-colors"
-            >
-              Day 01
-            </button>
-            <button
-              type="button"
-              data-day="2"
-              onclick="selectWorkoutDay(2)"
-              class="workout-day-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
-            >
-              Day 02
-            </button>
-            <button
-              type="button"
-              data-day="3"
-              onclick="selectWorkoutDay(3)"
-              class="workout-day-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
-            >
-              Day 03
-            </button>
-            <button
-              type="button"
-              data-day="4"
-              onclick="selectWorkoutDay(4)"
-              class="workout-day-btn px-3.5 py-1.5 rounded-full text-xs font-medium border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
-            >
-              Day 04
-            </button>
+          <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Training Days">
+            <button type="button" data-day="1" onclick="selectColeDay(1)" class="cole-day-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-orange-500 text-black transition">Day 01</button>
+            <button type="button" data-day="2" onclick="selectColeDay(2)" class="cole-day-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cole-border text-zinc-300 hover:bg-white/10 transition">Day 02</button>
+            <button type="button" data-day="3" onclick="selectColeDay(3)" class="cole-day-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cole-border text-zinc-300 hover:bg-white/10 transition">Day 03</button>
+            <button type="button" data-day="4" onclick="selectColeDay(4)" class="cole-day-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border cole-border text-zinc-300 hover:bg-white/10 transition">Day 04</button>
           </div>
         </div>
 
-        <!-- Active Day Content -->
-        <div id="workout-day-detail" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="wp-cadence-box" class="bg-black/40 rounded-xl p-4 sm:p-5 border cole-border space-y-2">
+          <p class="text-xs font-mono uppercase tracking-wider text-orange-400">Cadence &amp; Progression</p>
+          <ul class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <li class="flex items-start gap-2"><span class="text-orange-400 font-bold">•</span><span>Run on a rolling 4-day rotation (1 rest day roughly every 3–5 sessions).</span></li>
+            <li class="flex items-start gap-2"><span class="text-orange-400 font-bold">•</span><span>Leave 1–2 reps in reserve on compounds; take only the final set of isolation lifts close to failure.</span></li>
+            <li class="flex items-start gap-2"><span class="text-orange-400 font-bold">•</span><span>Use double progression: hit the top of the rep range across all sets with clean form before adding weight.</span></li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-5 space-y-3">
-            <div class="inline-block px-2.5 py-1 rounded-md text-xs font-mono bg-stone-100 dark:bg-zinc-800 text-stone-700 dark:text-stone-300" id="wd-tag">
-              Lower Strength &amp; Sled Power
-            </div>
-            <h3 class="font-editorial text-2xl font-medium text-stone-900 dark:text-stone-100" id="wd-title">
-              Heavy Leg Drive + Compromised 1km Repeats
-            </h3>
-            <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed" id="wd-summary">
-              Built to replicate the heavy quad and posterior-chain fatigue immediately following Sled Push and Sled Pull stations before settling back into threshold running pace.
-            </p>
-            <div class="flex items-center gap-4 pt-2 text-xs font-mono text-stone-500 dark:text-stone-400">
-              <span id="wd-duration">Duration: 75 min</span>
+            <span id="wd-tag" class="inline-block px-2.5 py-1 rounded text-xs font-mono bg-orange-500/15 text-orange-300">Day 1 · Push</span>
+            <h3 id="wd-title" class="font-display text-2xl font-bold text-white">Push (Chest, Shoulders, Light Triceps)</h3>
+            <p id="wd-summary" class="text-sm text-zinc-400 leading-relaxed"></p>
+            <div class="flex items-center gap-4 pt-2 text-xs font-mono text-zinc-500">
+              <span id="wd-duration"></span>
               <span>·</span>
-              <span id="wd-volume">Run Vol: 4.0 km</span>
+              <span id="wd-volume"></span>
             </div>
           </div>
+          <div class="lg:col-span-7 bg-black/40 rounded-xl p-5 border cole-border">
+            <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-3">Session Structure</p>
+            <ul id="wd-exercises" class="space-y-2.5 text-sm text-zinc-200"></ul>
+          </div>
+        </div>
+      </div>
 
-          <div class="lg:col-span-7 bg-stone-50 dark:bg-zinc-900/70 border border-stone-200/80 dark:border-zinc-800 rounded-xl p-5">
-            <p class="text-xs font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-3">
-              Session Structure
+      <!-- Daily Health Foundations -->
+      <div class="space-y-4">
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500">
+          Daily Health Foundations
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-6 rounded-2xl bg-zinc-900/60 border cole-border space-y-2">
+            <p class="text-xs font-mono uppercase tracking-wider text-orange-400">Sleep &amp; Recovery</p>
+            <h3 class="font-display text-xl font-bold text-white">Rest &amp; Mobility</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Placeholder for your sleep schedule, morning sunlight, sauna/cold exposure, and mobility routines.
             </p>
-            <ul id="wd-exercises" class="space-y-2.5 text-sm text-stone-800 dark:text-stone-200">
-              <!-- Populated via app.js -->
-            </ul>
+          </div>
+          <div class="p-6 rounded-2xl bg-zinc-900/60 border cole-border space-y-2">
+            <p class="text-xs font-mono uppercase tracking-wider text-orange-400">Nutrition</p>
+            <h3 class="font-display text-xl font-bold text-white">Fueling &amp; Hydration</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Placeholder for your daily protein targets, hydration habits, and pre-workout fueling.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-zinc-900/60 border cole-border space-y-2">
+            <p class="text-xs font-mono uppercase tracking-wider text-orange-400">Cardio &amp; Longevity</p>
+            <h3 class="font-display text-xl font-bold text-white">Aerobic Base &amp; Steps</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Placeholder for your weekly Zone 2 volume, daily step count goals, and lakefront running cadence.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brand-Free Vitamins & Supplements Stack -->
+      <div class="p-6 sm:p-8 rounded-2xl bg-zinc-900/70 border cole-border space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b cole-border pb-4">
+          <div class="space-y-1">
+            <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Daily Stack</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Vitamins &amp; Supplements</h2>
+          </div>
+          <span class="text-xs font-mono text-zinc-500">7 Daily Essentials</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Men’s Multivitamin</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">1 tablet</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Think of this as a daily nutritional safety net. It fills in small gaps from everyday meals by providing key vitamins and minerals that help keep your immune system strong, support heart health, and maintain steady day-to-day energy.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Omega-3 Fish Oil</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">1,040 mg Omega-3</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Rich in healthy fats (EPA and DHA) that your body can’t make on its own. It helps support heart health, sharpens focus and brain function, and helps calm everyday soreness in your joints after running and lifting.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Magnesium Glycinate</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">1 serving (evening)</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              A gentle, easily absorbed form of magnesium taken before bed. It helps your muscles relax after hard workouts, eases tension, and supports deeper, more restful sleep without upsetting your stomach.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Vitamin B12</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">1,000 mcg</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Helps your body turn the food you eat into usable energy. It also supports healthy nerves and red blood cells, which helps keep your brain sharp and prevents that sluggish, low-energy feeling.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Biotin</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">5,000 mcg</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              A B-vitamin that plays two helpful roles: it helps your body break down carbs, fats, and proteins for energy, and it supports stronger, healthier hair, skin, and nails.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Vitamin D3</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">1 serving daily</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              Often called the “sunshine vitamin.” It helps your body absorb calcium for strong bones, keeps your immune system resilient, and supports a steady mood—especially helpful during darker, indoor Chicago winters.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-xl bg-black/40 border cole-border space-y-2 md:col-span-2 lg:col-span-3">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="font-display text-lg font-bold text-white">Creatine Monohydrate</h3>
+              <span class="text-[11px] font-mono text-orange-400 shrink-0">5 g daily</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              One of the most well-studied and reliable supplements available. It acts like quick-recharge battery fuel for your muscles—helping you push a little harder during strength training, recover better between sessions, and even support mental clarity and focus.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 4: INTERACTIVE GUEST WHITEBOARD                                -->
-    <!-- =================================================================== -->
-    <section id="view-whiteboard" class="page-view space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div class="space-y-1.5">
-          <p class="text-xs font-mono uppercase tracking-widest text-amber-800 dark:text-amber-300">
-            Guestbook Canvas
-          </p>
-          <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-stone-900 dark:text-stone-50">
-            Leave a Note on the Whiteboard
-          </h1>
-          <p class="text-sm text-stone-600 dark:text-stone-400">
-            Post a sticky note, stamp a sticker, or sketch a quick doodle—drag items anywhere on the board.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onclick="resetWhiteboard()"
-          class="self-start sm:self-auto px-3.5 py-1.5 rounded-full text-xs font-medium border border-stone-300 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          Reset Board
-        </button>
+    <!-- TAB 5: HOBBIES -->
+    <section id="cole-hobbies" class="cole-view space-y-10">
+      <div class="space-y-4 max-w-3xl">
+        <p class="text-xs font-mono uppercase tracking-[0.25em] text-orange-400">Life Outside Work</p>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold text-white">Training, Coffee Rituals &amp; Travel</h1>
+        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed">
+          Away from enterprise data frameworks, I spend my mornings training for hybrid fitness racing, dialing in manual coffee brews, walking 18 holes around Chicago, and exploring new regions.
+        </p>
       </div>
 
-      <!-- Toolbar -->
-      <div class="editorial-card p-4 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <!-- Mode Switcher -->
-          <div class="inline-flex rounded-full p-1 bg-stone-100 dark:bg-zinc-800/90 border border-stone-200/80 dark:border-zinc-700">
-            <button
-              type="button"
-              id="wb-mode-note"
-              onclick="setWhiteboardMode('note')"
-              class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-zinc-900 text-stone-900 dark:text-stone-100 shadow-sm transition-all"
-            >
-              Sticky Note
-            </button>
-            <button
-              type="button"
-              id="wb-mode-sticker"
-              onclick="setWhiteboardMode('sticker')"
-              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-all"
-            >
-              Stickers
-            </button>
-            <button
-              type="button"
-              id="wb-mode-draw"
-              onclick="setWhiteboardMode('draw')"
-              class="px-3.5 py-1.5 rounded-full text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-all"
-            >
-              Dry-Erase Marker
-            </button>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-2xl bg-zinc-900/60 border cole-border space-y-3">
+          <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Endurance &amp; Strength</p>
+          <h3 class="font-display text-2xl font-bold text-white">Hybrid Fitness &amp; HYROX Training</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            My weekly training is split across four complementary modalities—<strong class="text-zinc-200">yoga</strong> for mobility and breathwork, <strong class="text-zinc-200">lifting</strong> for foundational strength, <strong class="text-zinc-200">running</strong> for aerobic capacity, and <strong class="text-zinc-200">kettlebells</strong> for dynamic power and conditioning. Together, they build a resilient engine as I prepare for the March 2027 Solo HYROX Open (following a prior HYROX Doubles finish).
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-zinc-900/60 border cole-border space-y-3">
+          <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Daily Craft</p>
+          <h3 class="font-display text-2xl font-bold text-white">Specialty Coffee &amp; Origin Travel</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            As a daily ritual, I make my coffee by hand—and while I still enjoy the occasional trip to a neighborhood coffee shop, I genuinely appreciate the time and ritualistic nature of grinding the beans and brewing a fresh cup. I enjoy a large variety of coffee, but my go-to is a <strong class="text-zinc-200">Cortado</strong> for its nice balance of milk and espresso.
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-zinc-900/60 border cole-border space-y-3">
+          <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Outdoors</p>
+          <h3 class="font-display text-2xl font-bold text-white">Chicago Golf &amp; Weekend Rounds</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Chasing early-morning dew-sweeper tee times across Chicago-area public courses—an ideal reset to unplug, walk a few miles, and focus on deliberate tempo.
+          </p>
+        </div>
+        <div class="p-7 rounded-2xl bg-zinc-900/60 border cole-border space-y-3">
+          <p class="text-xs font-mono uppercase tracking-widest text-orange-400">Exploration</p>
+          <h3 class="font-display text-2xl font-bold text-white">Global Travel &amp; Field Notes</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">
+            Drawn to coastal architecture, local markets, and mountain landscapes—with favorite trips spanning Croatia, Turkey, Central America, and the American Southwest.
+          </p>
+        </div>
+      </div>
+    </section>
 
-          <span class="text-xs text-stone-500 dark:text-stone-400">
-            Tip: Double-click any note or sticker to remove it
-          </span>
+    <!-- TAB 6: WHITEBOARD -->
+    <section id="cole-whiteboard" class="cole-view space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <p class="text-xs font-mono uppercase tracking-[0.25em] text-orange-400">Guestbook</p>
+          <h1 class="font-display text-4xl sm:text-6xl font-bold text-white">Community Whiteboard</h1>
+          <p class="text-sm text-zinc-400">Leave a sticky note, drop a sticker, or sketch a quick doodle. Drag any card or sticker to rearrange the board.</p>
+        </div>
+        <button type="button" onclick="resetWhiteboard()" class="self-start sm:self-auto px-4 py-2 rounded-full text-xs font-semibold border cole-border text-zinc-300 hover:bg-white/10 transition">Reset Board</button>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl bg-zinc-900/70 border cole-border space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex rounded-full p-1 bg-black/50 border cole-border">
+            <button type="button" id="wb-mode-note" onclick="setWhiteboardMode('note')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-black transition">Sticky Note</button>
+            <button type="button" id="wb-mode-sticker" onclick="setWhiteboardMode('sticker')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Stickers</button>
+            <button type="button" id="wb-mode-draw" onclick="setWhiteboardMode('draw')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-400 hover:text-white transition">Dry-Erase Marker</button>
+          </div>
+          <span class="text-xs text-zinc-500">Double-click any note or sticker to remove it</span>
         </div>
 
-        <!-- Panel A: Sticky Note Composer -->
-        <form id="wb-panel-note" onsubmit="handleAddStickyNote(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-          <input
-            type="text"
-            id="wb-note-author"
-            maxlength="24"
-            placeholder="Your name (e.g., Alex)"
-            class="sm:col-span-3 px-3.5 py-2 rounded-xl text-sm bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 focus:outline-none focus:border-amber-600"
-          />
-          <input
-            type="text"
-            id="wb-note-text"
-            maxlength="110"
-            required
-            placeholder="Write a quick message, coffee rec, or hello..."
-            class="sm:col-span-5 px-3.5 py-2 rounded-xl text-sm bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 focus:outline-none focus:border-amber-600"
-          />
-          <select
-            id="wb-note-theme"
-            aria-label="Note color"
-            class="sm:col-span-2 px-3 py-2 rounded-xl text-sm bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 focus:outline-none"
-          >
-            <option value="cream">Warm Cream</option>
-            <option value="sage">Soft Sage</option>
-            <option value="sky">Pale Sky</option>
-            <option value="blush">Terracotta</option>
-          </select>
-          <button
-            type="submit"
-            class="sm:col-span-2 px-4 py-2 rounded-xl text-sm font-medium bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 hover:opacity-90 transition-opacity"
-          >
-            Post Note
-          </button>
+        <form id="wb-panel-note" onsubmit="handleAddStickyNote(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+          <input type="text" id="wb-note-author" maxlength="24" placeholder="Your name or city" class="sm:col-span-3 px-3.5 py-2 rounded-lg text-sm bg-black/50 border cole-border text-white focus:outline-none focus:border-orange-400" />
+          <input type="text" id="wb-note-text" maxlength="120" required placeholder="Write a note, coffee rec, or hello..." class="sm:col-span-6 px-3.5 py-2 rounded-lg text-sm bg-black/50 border cole-border text-white focus:outline-none focus:border-orange-400" />
+          <div class="sm:col-span-3 flex items-center gap-2">
+            <select id="wb-note-theme" class="px-2.5 py-2 rounded-lg text-xs bg-black/50 border cole-border text-zinc-200 focus:outline-none">
+              <option value="cream">Warm Cream</option>
+              <option value="sage">Soft Sage</option>
+              <option value="sky">Lake Sky</option>
+              <option value="blush">Terracotta</option>
+            </select>
+            <button type="submit" class="flex-1 px-4 py-2 rounded-lg text-xs font-semibold bg-orange-500 text-black hover:bg-orange-400 transition">Post Note</button>
+          </div>
         </form>
 
-        <!-- Panel B: Sticker Stamp Tray -->
-        <div id="wb-panel-sticker" class="hidden flex-wrap items-center gap-2">
-          <span class="text-xs text-stone-500 dark:text-stone-400 mr-1">Click to drop onto board:</span>
-          <button type="button" onclick="addStickerToBoard('☕')" class="px-3 py-1.5 rounded-full text-sm border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800">☕ Coffee</button>
-          <button type="button" onclick="addStickerToBoard('🏃')" class="px-3 py-1.5 rounded-full text-sm border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800">🏃 HYROX</button>
-          <button type="button" onclick="addStickerToBoard('⛳')" class="px-3 py-1.5 rounded-full text-sm border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800">⛳ Golf</button>
-          <button type="button" onclick="addStickerToBoard('🏙️')" class="px-3 py-1.5 rounded-full text-sm border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800">🏙️ Chicago</button>
-          <button type="button" onclick="addStickerToBoard('✈️')" class="px-3 py-1.5 rounded-full text-sm border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800">✈️ Travel</button>
-          <button type="button" onclick="addStickerToBoard('✨')" class="px-3 py-1.5 rounded-full text-sm border border-stone-200 dark:border-zinc-700 hover:bg-stone-100 dark:hover:bg-zinc-800">✨ Sparkle</button>
+        <div id="wb-panel-sticker" class="hidden flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs text-zinc-400 mr-1">Click to stamp:</span>
+          <button type="button" onclick="addStickerToBoard('☕')" class="px-3 py-1.5 rounded-full text-sm bg-zinc-800 hover:scale-105 transition">☕ Coffee</button>
+          <button type="button" onclick="addStickerToBoard('🏃')" class="px-3 py-1.5 rounded-full text-sm bg-zinc-800 hover:scale-105 transition">🏃 HYROX</button>
+          <button type="button" onclick="addStickerToBoard('⛳')" class="px-3 py-1.5 rounded-full text-sm bg-zinc-800 hover:scale-105 transition">⛳ Golf</button>
+          <button type="button" onclick="addStickerToBoard('🏙️')" class="px-3 py-1.5 rounded-full text-sm bg-zinc-800 hover:scale-105 transition">🏙️ Chicago</button>
+          <button type="button" onclick="addStickerToBoard('✈️')" class="px-3 py-1.5 rounded-full text-sm bg-zinc-800 hover:scale-105 transition">✈️ Travel</button>
         </div>
 
-        <!-- Panel C: Dry-Erase Marker Controls -->
-        <div id="wb-panel-draw" class="hidden flex-wrap items-center justify-between gap-3">
+        <div id="wb-panel-draw" class="hidden flex-wrap items-center justify-between gap-3 pt-1">
           <div class="flex items-center gap-2">
-            <span class="text-xs text-stone-500 dark:text-stone-400">Marker Ink:</span>
-            <button type="button" onclick="setMarkerColor('#18181B')" aria-label="Charcoal marker" class="w-6 h-6 rounded-full bg-zinc-900 ring-2 ring-offset-2 ring-stone-400"></button>
-            <button type="button" onclick="setMarkerColor('#9A3412')" aria-label="Terracotta marker" class="w-6 h-6 rounded-full bg-orange-800"></button>
-            <button type="button" onclick="setMarkerColor('#15803D')" aria-label="Forest green marker" class="w-6 h-6 rounded-full bg-green-700"></button>
-            <button type="button" onclick="setMarkerColor('#1D4ED8')" aria-label="Cobalt blue marker" class="w-6 h-6 rounded-full bg-blue-700"></button>
+            <span class="text-xs text-zinc-400">Ink:</span>
+            <button type="button" onclick="setMarkerColor('#FB923C')" class="w-6 h-6 rounded-full bg-orange-400 border-2 border-white shadow-sm" aria-label="Orange marker"></button>
+            <button type="button" onclick="setMarkerColor('#FFFFFF')" class="w-6 h-6 rounded-full bg-white border-2 border-zinc-500 shadow-sm" aria-label="White marker"></button>
+            <button type="button" onclick="setMarkerColor('#34D399')" class="w-6 h-6 rounded-full bg-emerald-400 border-2 border-white shadow-sm" aria-label="Emerald marker"></button>
+            <button type="button" onclick="setMarkerColor('#38BDF8')" class="w-6 h-6 rounded-full bg-sky-400 border-2 border-white shadow-sm" aria-label="Sky marker"></button>
           </div>
-          <button
-            type="button"
-            onclick="clearWhiteboardInk()"
-            class="px-3 py-1.5 rounded-full text-xs font-medium border border-stone-300 dark:border-zinc-700 text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-zinc-800"
-          >
-            Erase Ink Layer
-          </button>
+          <button type="button" onclick="clearWhiteboardInk()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border cole-border text-zinc-300 hover:bg-white/10 transition">Clear Ink</button>
         </div>
       </div>
 
-      <!-- Interactive Whiteboard Canvas & Draggable Items Stage -->
       <div id="whiteboard-stage" class="whiteboard-surface shadow-sm">
         <canvas id="whiteboard-draw-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
-        <div id="whiteboard-items-layer" class="relative w-full h-[460px] z-10"></div>
+        <div id="whiteboard-items-layer" class="relative w-full h-[400px] sm:h-[440px] z-10"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- MINIMAL FOOTER                                                        -->
-  <!-- ===================================================================== -->
-  <footer class="border-t border-stone-200/80 dark:border-stone-800/80 py-8 mt-auto">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
-      <p>© <span id="footer-year">2026</span> Ronak Bosamia · Gold Coast, Chicago</p>
-      <div class="flex items-center gap-5">
-        <button type="button" onclick="navigateTo('home')" class="hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Home</button>
-        <button type="button" onclick="navigateTo('professional')" class="hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Professional</button>
-        <button type="button" onclick="navigateTo('hobbies')" class="hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Hobbies</button>
-        <button type="button" onclick="navigateTo('whiteboard')" class="hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Whiteboard</button>
+  <footer class="border-t cole-border">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p class="text-xs text-zinc-500">© 2026 Ronak Bosamia · ronakbosamia@gmail.com</p>
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider">
+        <a href="https://www.linkedin.com/in/ronakbosamia" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border cole-border hover:bg-white/10 transition">LinkedIn</a>
+        <a href="https://instagram.com/ronak_bosamia" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border cole-border hover:bg-white/10 transition">Instagram</a>
       </div>
     </div>
   </footer>
 
-  <!-- External Application Script -->
   <script src="app.js"></script>
 </body>
 </html>
