@@ -76,10 +76,7 @@ html.light .bg-zinc-800 {
   transition: color 0.2s ease;
 }
 
-.cole-tab:hover {
-  color: var(--text-heading);
-}
-
+.cole-tab:hover,
 .cole-tab.active {
   color: var(--text-heading);
 }
@@ -130,6 +127,27 @@ html.light .bg-zinc-800 {
   opacity: 0;
   transform: translate(-50%, -6px) scale(0.96);
   transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Keep overlay badges inside the pixel walker high-contrast in both light & dark modes */
+html.light #chicago-pixel-stage .text-white {
+  color: #FFFFFF;
+}
+
+html.light #chicago-pixel-stage .text-zinc-200 {
+  color: #E4E4E7;
+}
+
+html.light #chicago-pixel-stage .text-zinc-300 {
+  color: #D4D4D8;
+}
+
+html.light #chicago-pixel-stage .text-zinc-500 {
+  color: #A1A1AA;
+}
+
+html.light #chicago-pixel-stage .text-orange-300 {
+  color: #FDBA74;
 }
 
 .whiteboard-surface {
